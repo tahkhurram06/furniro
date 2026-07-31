@@ -1,0 +1,1179 @@
+/* ================================================================
+   Furniro — Shared responsive & polish layer  (enhancements.css)
+   Load this LAST on every page:
+     index.html            → <link rel="stylesheet" href="./enhancements.css">
+     shop/shop.html        → <link rel="stylesheet" href="../enhancements.css">
+     product/product.html  → <link rel="stylesheet" href="../enhancements.css">
+     cart_page/cart.html   → <link rel="stylesheet" href="../enhancements.css">
+   It only refines what already exists — no layout is re-invented.
+   ================================================================ */
+
+/* ---------- Smoother base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  height: auto;
+}
+
+/* Never let a long word or price break the layout on small screens */
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+span {
+  overflow-wrap: break-word;
+}
+
+/* ---------- Fluid headings ---------- */
+@media (max-width: 992px) {
+  h1 {
+    font-size: clamp(1.9rem, 6vw, 3rem);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+  }
+}
+
+/* ---------- Comfortable gutters on phones ---------- */
+@media (max-width: 600px) {
+
+  .nav-container,
+  .footer-container,
+  .perks-container,
+  .cart-page {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* ---------- Touch targets ---------- */
+@media (hover: none) {
+
+  .icon-btn,
+  .hamburger,
+  .qty-control button,
+  .cart-row-remove {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Product hover panels are useless on touch — show the essentials */
+  .product-hover {
+    opacity: 1 !important;
+    background: transparent !important;
+  }
+
+  .product-hover .product-actions {
+    display: none !important;
+  }
+
+  .product-hover .btn-add-cart {
+    pointer-events: auto;
+  }
+}
+
+/* ---------- Sidebars: full width on small phones ---------- */
+@media (max-width: 480px) {
+
+  .cart-sidebar,
+  .wishlist-sidebar {
+    width: 100%;
+  }
+}
+
+/* ---------- Lock scroll behind open panels ---------- */
+body.cart-sidebar-open,
+body.wishlist-sidebar-open {
+  overflow: hidden;
+}
+
+/* ---------- Footer stacks cleanly ---------- */
+@media (max-width: 700px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+
+  .footer-newsletter {
+    grid-column: 1 / -1;
+  }
+
+  .newsletter-form {
+    flex-wrap: wrap;
+  }
+
+  .newsletter-form input {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Focus visibility (accessibility) ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Motion preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+
+  .navbar,
+  .site-footer,
+  .cart-sidebar,
+  .wishlist-sidebar,
+  .cart-overlay,
+  .wishlist-overlay,
+  .toast {
+    display: none !important;
+  }
+}
+/* ================================================================
+   FURNIRO — FULL RESPONSIVE LAYER  v2
+   Added last so it can safely refine every page:
+   home, shop, product, cart, checkout, comparison,
+   blog, about and contact.
+   ================================================================ */
+
+/* ---------- Global safety: nothing may overflow sideways ---------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  min-width: 0;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Fluid container gutters everywhere */
+.nav-container,
+.footer-container,
+.perks-container,
+.cart-page-inner,
+.checkout-inner,
+.compare-inner,
+.blog-inner,
+.about-inner,
+.contact-inner,
+.product-detail {
+  width: 100%;
+}
+
+/* ================= TABLET  (<= 992px) ================= */
+@media (max-width: 992px) {
+
+  /* Product detail: gallery over info */
+  .product-detail-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .product-gallery {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .thumb-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .thumb-btn {
+    flex: 0 0 76px;
+  }
+
+  /* Blog: sidebar under the posts */
+  .blog-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Contact + checkout + about stack */
+  .contact-grid,
+  .checkout-inner,
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+
+  .about-story-media {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Cart page: totals card below the table */
+  .cart-page-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Comparison: header stacks, table scrolls */
+  .compare-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+
+  .compare-inner {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Grids relax */
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .range-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+/* ================= SMALL TABLET  (<= 768px) ================= */
+@media (max-width: 768px) {
+
+  /* Cart table becomes stacked cards */
+  .cart-table-head {
+    display: none;
+  }
+
+  .cart-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 12px;
+    padding: 18px 0;
+  }
+
+  .cart-row-product {
+    grid-column: 1 / -1;
+  }
+
+  .cart-row-remove {
+    justify-self: end;
+  }
+
+  /* Billing fields go single column */
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Perks / value strips */
+  .perks-container,
+  .about-values,
+  .about-steps,
+  .about-team,
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .about-story-media {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section paddings tighten */
+  .cart-page,
+  .checkout-page,
+  .compare-page,
+  .blog-page,
+  .contact-page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* ================= PHONE  (<= 600px) ================= */
+@media (max-width: 600px) {
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 18px;
+  }
+
+  .range-grid,
+  .perks-container,
+  .about-values,
+  .about-steps,
+  .about-team,
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+
+  /* Breadcrumb + page banner */
+  .page-banner {
+    min-height: 200px;
+  }
+
+  .page-banner-content {
+    padding: 32px 18px;
+  }
+
+  .breadcrumb {
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons full width where they read as primary actions */
+  .about-btn,
+  .checkout-btn,
+  .btn-checkout,
+  .cart-checkout,
+  .contact-form button[type="submit"] {
+    width: 100%;
+  }
+
+  .about-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Cart rows: single column card */
+  .cart-row {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .cart-row-product img {
+    width: 64px;
+    height: 64px;
+  }
+
+  /* Comparison keeps a readable minimum then scrolls */
+  .compare-table,
+  .compare-head-products {
+    min-width: 520px;
+  }
+
+  /* Sidebars take the full screen */
+  .cart-sidebar,
+  .wishlist-sidebar {
+    width: 100%;
+  }
+
+  /* Toast sits above thumb reach */
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    width: auto;
+    text-align: center;
+  }
+}
+
+/* ================= SMALL PHONE  (<= 400px) ================= */
+@media (max-width: 400px) {
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-container {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 12px;
+  }
+
+  .nav-icons {
+    gap: 6px;
+  }
+
+  .product-info-panel h1 {
+    font-size: 30px;
+  }
+
+  .field input,
+  .field select,
+  .contact-field input,
+  .contact-field textarea {
+    font-size: 16px; /* prevents iOS zoom-on-focus */
+  }
+}
+
+/* ================= LARGE SCREENS (>= 1600px) ================= */
+@media (min-width: 1600px) {
+
+  .nav-container,
+  .footer-container,
+  .cart-page-inner,
+  .checkout-inner,
+  .compare-inner,
+  .product-detail {
+    max-width: 1400px;
+  }
+}
+
+/* ---------- Short landscape phones ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+
+  .cart-sidebar,
+  .wishlist-sidebar {
+    height: 100dvh;
+  }
+
+  .page-banner {
+    min-height: 160px;
+  }
+}
+
+/* ---------- Modern viewport units for panels ---------- */
+@supports (height: 100dvh) {
+
+  .cart-sidebar,
+  .wishlist-sidebar {
+    height: 100dvh;
+  }
+}
+
+/* ---------- Nicer tap feedback ---------- */
+@media (hover: none) {
+
+  a,
+  button {
+    -webkit-tap-highlight-color: rgba(184, 142, 47, 0.18);
+  }
+}
+
+/* ================================================================
+   Added polish layer — fixed nav, modal, back-to-top, blog & article
+   ================================================================ */
+
+/* ---------- Fixed navbar spacing ---------- */
+[id] {
+  scroll-margin-top: calc(var(--nav-height, 80px) + 24px);
+}
+
+body.nav-open,
+body.modal-open {
+  overflow: hidden;
+}
+
+.mobile-backdrop {
+  z-index: 94;
+}
+
+/* Tap targets: never smaller than 40px on touch screens */
+@media (hover: none) {
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-icons {
+    gap: 6px;
+  }
+}
+
+/* The icon row must never squeeze the hamburger */
+.nav-container > * {
+  min-width: 0;
+}
+
+.nav-icons {
+  flex: 0 0 auto;
+}
+
+.hamburger {
+  flex: 0 0 auto;
+}
+
+/* ---------- Info modal ---------- */
+.site-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.site-modal.open {
+  display: flex;
+}
+
+.site-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 16, 10, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.site-modal-panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(80vh, 640px);
+  overflow-y: auto;
+  background: var(--color-white, #fff);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+  animation: siteModalIn 0.25s ease;
+}
+
+@keyframes siteModalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.site-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-gray, #666);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.site-modal-close:hover {
+  background: var(--color-card-bg, #FFF3E3);
+  color: var(--color-gold, #B88E2F);
+}
+
+.site-modal-title {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 600;
+  color: var(--color-dark, #2A2A2A);
+  margin-bottom: 16px;
+  padding-right: 40px;
+}
+
+.site-modal-body p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-gray, #666);
+  margin-bottom: 14px;
+}
+
+.site-modal-body ul {
+  list-style: none;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.site-modal-body li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-gray, #666);
+}
+
+.site-modal-body li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-gold, #B88E2F);
+}
+
+.site-modal-body a {
+  color: var(--color-gold, #B88E2F);
+  text-decoration: underline;
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 200;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-gold, #B88E2F);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(184, 142, 47, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background: var(--color-dark, #2A2A2A);
+}
+
+@media (max-width: 680px) {
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ---------- Blog list polish ---------- */
+.blog-post {
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-border, #E7E0D6);
+  border-radius: 16px;
+  padding: clamp(16px, 2.4vw, 22px);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.blog-post:hover {
+  border-color: rgba(184, 142, 47, 0.4);
+  box-shadow: 0 18px 40px rgba(42, 42, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.blog-post-media {
+  border-radius: 12px;
+}
+
+.blog-meta {
+  gap: 18px;
+  margin: 18px 0 10px;
+  font-size: 13.5px;
+}
+
+.blog-readmore {
+  border-bottom: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--color-card-bg, #FFF3E3);
+  color: var(--color-dark, #2A2A2A);
+  font-weight: 500;
+}
+
+.blog-readmore::after {
+  content: '→';
+  transition: transform 0.25s ease;
+}
+
+.blog-readmore:hover {
+  background: var(--color-gold, #B88E2F);
+  color: #fff;
+}
+
+.blog-readmore:hover::after {
+  transform: translateX(4px);
+}
+
+.blog-sidebar {
+  position: sticky;
+  top: calc(var(--nav-height, 80px) + 22px);
+}
+
+@media (max-width: 992px) {
+  .blog-sidebar {
+    position: static;
+  }
+}
+
+.blog-pagination a {
+  min-width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+
+/* ---------- Article page ---------- */
+.article-single {
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.article-media {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-card-bg, #FFF3E3);
+}
+
+.article-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-single h2 {
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-weight: 600;
+}
+
+#articleBody p {
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--color-gray, #666);
+  margin-bottom: 18px;
+}
+
+#articleBody .article-lead {
+  font-size: 18px;
+  color: var(--color-dark, #2A2A2A);
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 6px;
+}
+
+.article-tag {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--color-card-bg, #FFF3E3);
+  font-size: 13px;
+  color: var(--color-dark, #2A2A2A);
+  text-transform: capitalize;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.article-tag:hover {
+  background: var(--color-gold, #B88E2F);
+  color: #fff;
+}
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.article-actions .btn-gold,
+.article-actions .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.article-actions .btn-gold {
+  background: var(--color-gold, #B88E2F);
+  color: #fff;
+}
+
+.article-actions .btn-gold:hover {
+  background: var(--color-dark, #2A2A2A);
+}
+
+.article-actions .btn-outline {
+  border: 1px solid var(--color-dark, #2A2A2A);
+  color: var(--color-dark, #2A2A2A);
+  background: transparent;
+}
+
+.article-actions .btn-outline:hover {
+  border-color: var(--color-gold, #B88E2F);
+  color: var(--color-gold, #B88E2F);
+}
+
+.article-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border, #E7E0D6);
+  font-size: 14px;
+}
+
+.article-nav a {
+  color: var(--color-gray, #666);
+  transition: color 0.25s ease;
+}
+
+.article-nav a:hover {
+  color: var(--color-gold, #B88E2F);
+}
+
+.article-nav-next {
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .article-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .article-nav-next {
+    text-align: left;
+  }
+
+  .article-actions .btn-gold,
+  .article-actions .btn-outline {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Universal media safety ---------- */
+img {
+  max-width: 100%;
+}
+
+/* Nothing should ever cause a horizontal scrollbar */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ================================================================
+   RESPONSIVE HARDENING LAYER  (added last — wins over page CSS)
+   Unifies the navbar / hamburger / off-canvas menu on every page
+   and tightens every grid down to 320px.
+   ================================================================ */
+
+:root {
+  /* Set at runtime by others/site.js from the real navbar box.
+     Fallbacks keep things sane before JS runs. */
+  --nav-bottom: 86px;
+}
+
+/* ---------- Never allow sideways scrolling ---------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  min-width: 0;
+}
+
+/* ---------- Navbar row: logo | links | icons | burger ---------- */
+.nav-container {
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.logo {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.logo img {
+  height: clamp(24px, 5vw, 32px);
+  width: auto;
+}
+
+.nav-icons {
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/* ---------- Hamburger: one implementation for every page ------- */
+.hamburger {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--transition, 0.25s ease);
+}
+
+.hamburger:hover {
+  background: rgba(184, 142, 47, 0.08);
+}
+
+.hamburger span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0;
+  background: var(--color-dark, #2A2A2A);
+  border-radius: 2px;
+  transform-origin: 50% 50%;
+  transition: transform 0.3s ease, opacity 0.2s ease, background 0.25s ease;
+}
+
+.hamburger span:nth-child(1) { transform: translate(-50%, -50%) translateY(-7px); }
+.hamburger span:nth-child(2) { transform: translate(-50%, -50%); }
+.hamburger span:nth-child(3) { transform: translate(-50%, -50%) translateY(7px); }
+
+/* Both class names are used across the pages — support each */
+.hamburger.open span:nth-child(1),
+.hamburger.active span:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2),
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleX(0.2);
+}
+
+.hamburger.open span:nth-child(3),
+.hamburger.active span:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.hamburger.open span,
+.hamburger.active span {
+  background: var(--color-gold, #B88E2F);
+}
+
+/* Hidden on desktop, shown from 992px down */
+.hamburger { display: none; }
+
+@media (max-width: 992px) {
+  .hamburger { display: flex !important; }
+
+  /* ---------- Off-canvas menu ---------- */
+  .nav-links {
+    position: fixed !important;
+    top: var(--nav-bottom) !important;
+    right: 0 !important;
+    width: min(320px, 86vw) !important;
+    max-width: none !important;
+    height: calc(100dvh - var(--nav-bottom)) !important;
+    max-height: calc(100dvh - var(--nav-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: var(--color-white, #fff);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    transition: transform 0.3s ease;
+    z-index: 1;
+    padding: 8px 0 calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .nav-links.open {
+    right: 0 !important;
+    transform: translateX(0);
+  }
+
+  .nav-links ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px 24px;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 15px 4px;
+    font-size: 17px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-links a::after { display: none; }
+
+  .mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1080;
+  }
+
+  /* The header owns the off-canvas panel, so it must sit above the
+     backdrop — but below the cart / wishlist sidebars (1089+). */
+  .navbar {
+    z-index: 1085 !important;
+  }
+
+  .mobile-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+}
+
+/* ---------- Phones: keep the icon row from crowding ---------- */
+@media (max-width: 680px) {
+  .nav-container {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 8px;
+  }
+
+  .nav-icons {
+    gap: 10px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .badge {
+    top: 0;
+    right: 0;
+  }
+
+  .search-box-inner {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-container {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 4px;
+  }
+
+  #userBtn { display: none; }
+
+  .nav-icons { gap: 4px; }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hamburger {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-links {
+    width: min(300px, 92vw) !important;
+  }
+}
+
+@media (max-width: 340px) {
+  #searchBtn { display: none; }
+
+  .nav-links {
+    width: 100vw !important;
+  }
+}
+
+/* ---------- Global grid/spacing safety net ---------- */
+@media (max-width: 600px) {
+  .products-grid,
+  .range-grid,
+  .grid-gallery,
+  .about-values,
+  .about-steps,
+  .about-team,
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .perks-container {
+    grid-template-columns: 1fr !important;
+    gap: 22px;
+  }
+
+  .field-row,
+  .about-story-media,
+  .contact-grid,
+  .checkout-inner,
+  .blog-inner,
+  .cart-page-inner {
+    grid-template-columns: 1fr !important;
+  }
+
+  section,
+  .blog-page,
+  .contact-page,
+  .checkout-page,
+  .cart-page,
+  .compare-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .cart-sidebar,
+  .wishlist-sidebar {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .products-grid,
+  .range-grid {
+    gap: 18px;
+  }
+
+  .btn-buy,
+  .about-btn,
+  .checkout-place-order,
+  .cart-checkout-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Tables that cannot shrink get their own scroller instead of
+   pushing the whole page sideways. */
+@media (max-width: 768px) {
+  .compare-table-wrap,
+  .cart-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

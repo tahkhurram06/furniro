@@ -1,0 +1,254 @@
+/* ================================================================
+   Furniro — Checkout Page  (checkout_page/checkout.css)
+   Loads after styles.css and cart_page/cart-page.css (banner + perks).
+   ================================================================ */
+
+.checkout-page { padding: clamp(40px, 7vw, 80px) 24px; }
+
+.checkout-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 7vw, 100px);
+  align-items: start;
+}
+
+/* ---------- Billing ---------- */
+.billing h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.field { margin-bottom: 22px; min-width: 0; }
+
+.field label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--color-dark);
+  margin-bottom: 12px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-dark);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.field input::placeholder { color: var(--color-gray-light); }
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(184, 142, 47, 0.14);
+}
+.field input[aria-invalid="true"] { border-color: #c0392b; }
+
+.select-wrap { position: relative; }
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--color-gray-light);
+  padding-right: 44px;
+  cursor: pointer;
+}
+.select-wrap svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-gray-light);
+}
+
+.field-error {
+  display: none;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #c0392b;
+}
+.field-error.show { display: block; }
+
+/* ---------- Order summary ---------- */
+.order-summary { min-width: 0; }
+
+.summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.summary-head span {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--color-dark);
+}
+
+.summary-items { display: grid; gap: 14px; }
+
+.summary-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-gray-light);
+}
+.summary-item .si-name { overflow-wrap: anywhere; }
+.summary-item .si-qty { color: var(--color-dark); font-weight: 500; }
+.summary-item .si-price { color: var(--color-dark); white-space: nowrap; }
+
+.summary-empty {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-gray-light);
+}
+.summary-empty a { color: var(--color-gold); font-weight: 500; }
+
+.summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-dark);
+}
+.summary-row span:last-child { color: var(--color-dark); }
+.summary-total span:first-child { font-weight: 400; }
+.summary-total span:last-child {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.summary-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 26px 0 22px;
+}
+
+/* ---------- Payment ---------- */
+.pay-methods { border: none; }
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 32px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.pay-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.pay-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gray-light);
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+.pay-option input:checked ~ .pay-dot {
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+}
+.pay-option input:focus-visible ~ .pay-dot {
+  box-shadow: 0 0 0 3px rgba(184, 142, 47, 0.3);
+}
+
+.pay-label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-dark);
+}
+.pay-label.muted { color: var(--color-gray-light); }
+.pay-option input:checked ~ .pay-label { color: var(--color-dark); }
+
+.pay-note {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-gray-light);
+  text-align: justify;
+  margin: 0 0 20px 28px;
+}
+
+.privacy-note {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-dark);
+  text-align: justify;
+  margin: 22px 0 30px;
+}
+
+.place-order-btn {
+  display: block;
+  margin: 0 auto;
+  min-width: 240px;
+  padding: 14px 40px;
+  border: 1px solid var(--color-dark);
+  border-radius: 15px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--color-dark);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+.place-order-btn:hover {
+  background: var(--color-dark);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .checkout-inner { grid-template-columns: 1fr; }
+  .order-summary { max-width: 640px; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .summary-head span { font-size: 20px; }
+  .summary-total span:last-child { font-size: 20px; }
+  .pay-note { margin-left: 0; text-align: left; }
+  .privacy-note { text-align: left; font-size: 15px; }
+  .place-order-btn { width: 100%; min-width: 0; font-size: 18px; }
+}
+
+/* Visually-hidden helper (labels/legends kept for screen readers). */
+.checkout-page .sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
